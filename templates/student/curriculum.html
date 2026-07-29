@@ -1,0 +1,41 @@
+{% extends "student/base_student.html" %}
+{% block title %}Curriculum{% endblock %}
+{% block student_content %}
+<div class="card">
+    <div class="card-header">
+        <h2>&#128187; Curriculum & Study Material</h2>
+    </div>
+    {% if curricula %}
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Uploaded On</th>
+                    <th>File</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in curricula %}
+                <tr>
+                    <td><strong>{{ c.title }}</strong></td>
+                    <td>{{ c.description or '-' }}</td>
+                    <td>{{ c.uploaded_at.strftime('%d-%m-%Y') }}</td>
+                    <td>
+                        {% if c.file_path %}
+                        <a href="{{ url_for('uploaded_file', filename=c.file_path) }}" class="btn btn-sm btn-primary" target="_blank">Download</a>
+                        {% else %}
+                        No file
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="text-align:center;color:var(--text-light);padding:40px;">No curriculum uploaded for your class yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "teacher/base_teacher.html" %}
+{% block title %}Marks{% endblock %}
+{% block teacher_content %}
+<div class="card">
+    <div class="card-header">
+        <h2>&#127891; Manage Marks</h2>
+    </div>
+    <form method="POST">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Subject</label>
+                <select name="subject_id" class="form-control" required>
+                    <option value="">Select Subject</option>
+                    {% for sub in subjects %}
+                    <option value="{{ sub.id }}">{{ sub.name }} - {{ sub.class_ref.name if sub.class_ref else '' }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Exam Type</label>
+                <select name="exam_type" class="form-control">
+                    <option value="Term 1">Term 1</option>
+                    <option value="Term 2">Term 2</option>
+                    <option value="Half Yearly">Half Yearly</option>
+                    <option value="Annual">Annual</option>
+                </select>
+            </div>
+            <div class="form-group" style="align-self:flex-end;">
+                <button type="submit" class="btn btn-primary">Load Students</button>
+            </div>
+        </div>
+    </form>
+
+    {% if students %}
+    <form method="POST">
+        <input type="hidden" name="subject_id" value="{{ request.form.get('subject_id') }}">
+        <input type="hidden" name="exam_type" value="{{ request.form.get('exam_type', 'Term 1') }}">
+        <div class="table-container">
+            <table>
+                <thead><tr><th>Student</th><th>Marks Obtained</th><th>Max Marks</th></tr></thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.first_name }} {{ student.last_name }}</td>
+                        <td>
+                            <input type="number" name="marks_{{ student.id }}_{{ request.form.get('subject_id') }}" step="0.5"
+                                value="{% for m in student.marks %}{% if m.subject_id == request.form.get('subject_id')|int and m.exam_type == request.form.get('exam_type', 'Term 1') %}{{ m.marks_obtained }}{% endif %}{% endfor %}"
+                                class="form-control" style="width:100px;" required>
+                        </td>
+                        <td>
+                            <input type="number" name="max_{{ student.id }}_{{ request.form.get('subject_id') }}" step="0.5"
+                                value="{% for m in student.marks %}{% if m.subject_id == request.form.get('subject_id')|int and m.exam_type == request.form.get('exam_type', 'Term 1') %}{{ m.max_marks }}{% endif %}{% endfor %}"
+                                class="form-control" style="width:100px;" value="100">
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <button type="submit" name="save_marks" value="1" class="btn btn-success">&#10004; Save Marks</button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}

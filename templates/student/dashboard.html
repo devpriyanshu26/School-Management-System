@@ -1,0 +1,52 @@
+{% extends "student/base_student.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block student_content %}
+<div class="card" style="background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white;margin-bottom:25px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+        <div>
+            <h2 style="color:white;margin:0;">Welcome, {{ student.first_name }}!</h2>
+            <p style="opacity:0.9;margin-top:5px;">{{ student.class.name if student.class else 'Class not assigned' }} | Admission: {{ student.admission_no }}</p>
+        </div>
+        <div style="font-size:48px;">&#127891;</div>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">&#127891;</div>
+        <div class="stat-info">
+            <h3>{{ marks|length }}</h3>
+            <p>Marks Recorded</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green">&#128203;</div>
+        <div class="stat-info">
+            <h3>{{ attendance|length }}</h3>
+            <p>Attendance Days</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon orange">&#128176;</div>
+        <div class="stat-info">
+            <h3>{{ payments|length }}</h3>
+            <p>Payments</p>
+        </div>
+    </div>
+</div>
+
+{% if announcements %}
+<div class="card">
+    <div class="card-header">
+        <h2>&#128226; Latest Announcements</h2>
+    </div>
+    {% for ann in announcements %}
+    <div class="announcement-card">
+        <div class="title">{{ ann.title }}</div>
+        <div class="meta">{{ ann.posted_at.strftime('%d %B %Y') }}</div>
+        <div class="content">{{ ann.content[:200] }}{% if ann.content|length > 200 %}...{% endif %}</div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

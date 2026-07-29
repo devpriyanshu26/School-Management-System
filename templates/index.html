@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Home - School Management System{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to Government School</h1>
+        <p>"Education is the most powerful weapon which you can use to change the world."<br>— Nelson Mandela</p>
+        <div class="btn-group">
+            <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">Login to Portal</a>
+            <a href="{{ url_for('about') }}" class="btn btn-outline btn-lg">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <h2>Our School at a Glance</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="icon">&#127891;</div>
+            <h3>Quality Education</h3>
+            <p>Committed to providing excellence in education with modern teaching methods and dedicated faculty.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">&#128218;</div>
+            <h3>Academic Excellence</h3>
+            <p>Comprehensive curriculum designed to foster intellectual growth and academic achievement.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">&#127942;</div>
+            <h3>Extra Curricular</h3>
+            <p>Wide range of sports, arts, and cultural activities for holistic student development.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">&#128101;</div>
+            <h3>Experienced Teachers</h3>
+            <p>Highly qualified and experienced faculty dedicated to nurturing young minds.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">&#128187;</div>
+            <h3>Digital Learning</h3>
+            <p>Modern computer labs and digital classrooms for technology-enabled learning.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">&#127980;</div>
+            <h3>School Management</h3>
+            <p>Online portal for students, teachers, and parents to track academic progress.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

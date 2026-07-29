@@ -1,0 +1,53 @@
+{% extends "teacher/base_teacher.html" %}
+{% block title %}Teacher Dashboard{% endblock %}
+{% block teacher_content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">&#128218;</div>
+        <div class="stat-info">
+            <h3>{{ classes|length }}</h3>
+            <p>My Classes</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green">&#128214;</div>
+        <div class="stat-info">
+            <h3>{{ subjects|length }}</h3>
+            <p>My Subjects</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>&#128218; My Classes</h2>
+    </div>
+    {% for cls in classes %}
+    <div class="feature-card" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div>
+            <h3 style="margin:0;">{{ cls.name }} {{ cls.section or '' }}</h3>
+            <p style="margin:0;font-size:13px;color:var(--text-light);">{{ cls.students|length }} students</p>
+        </div>
+        <div>
+            <a href="{{ url_for('teacher_attendance') }}" class="btn btn-sm btn-primary">Attendance</a>
+            <a href="{{ url_for('teacher_marks') }}" class="btn btn-sm btn-warning">Marks</a>
+        </div>
+    </div>
+    {% else %}
+    <p style="text-align:center;color:var(--text-light);">No classes assigned yet.</p>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>&#128214; My Subjects</h2>
+    </div>
+    <ul style="list-style:none;">
+        {% for sub in subjects %}
+        <li style="padding:8px 0;border-bottom:1px solid var(--border);">{{ sub.name }} - {{ sub.class_ref.name if sub.class_ref else 'N/A' }}</li>
+        {% else %}
+        <li style="color:var(--text-light);">No subjects assigned.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

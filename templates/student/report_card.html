@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Report Card{% endblock %}
+{% block content %}
+<div class="container" style="margin: 20px auto;">
+    <div class="no-print" style="text-align:center;margin-bottom:20px;">
+        <button onclick="window.print()" class="btn btn-primary">&#128424; Print Report Card</button>
+        <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline" style="color:var(--text);">Back</a>
+    </div>
+
+    <div class="report-card">
+        <div class="header">
+            <h1>&#9733; GOVERNMENT SCHOOL</h1>
+            <div class="subtitle">Academic Year 2026 - Progress Report</div>
+        </div>
+
+        <div class="body">
+            <div class="student-info">
+                <div class="field"><span class="label">Student Name:</span><span class="value">{{ student.first_name }} {{ student.last_name }}</span></div>
+                <div class="field"><span class="label">Admission No:</span><span class="value">{{ student.admission_no }}</span></div>
+                <div class="field"><span class="label">Class:</span><span class="value">{{ student.class.name if student.class else 'N/A' }}</span></div>
+                <div class="field"><span class="label">Father's Name:</span><span class="value">{{ student.father_name or 'N/A' }}</span></div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Marks Obtained</th>
+                        <th>Max Marks</th>
+                        <th>Percentage</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sub, data in subjects_data.items() %}
+                    <tr>
+                        <td><strong>{{ sub }}</strong></td>
+                        <td>{{ "%.2f"|format(data.marks_obtained) }}</td>
+                        <td>{{ "%.2f"|format(data.max_marks) }}</td>
+                        <td>{{ "%.1f"|format(data.marks_obtained/data.max_marks*100) if data.max_marks > 0 else 0 }}%</td>
+                        <td>
+                            {% set pct = data.marks_obtained/data.max_marks*100 if data.max_marks > 0 else 0 %}
+                            {% if pct >= 90 %}A+
+                            {% elif pct >= 75 %}A
+                            {% elif pct >= 60 %}B
+                            {% elif pct >= 45 %}C
+                            {% elif pct >= 35 %}D
+                            {% else %}F
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    <tr class="total-row">
+                        <td><strong>TOTAL</strong></td>
+                        <td><strong>{{ "%.2f"|format(total_obtained) }}</strong></td>
+                        <td><strong>{{ "%.2f"|format(total_max) }}</strong></td>
+                        <td colspan="2"><strong>{{ "%.2f"|format(percentage) }}%</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="percentage">
+                <div class="label">Overall Performance</div>
+                <div class="big">{{ "%.2f"|format(percentage) }}%</div>
+                <div style="margin-top:10px;">
+                    {% if percentage >= 90 %}
+                        <span class="badge badge-success">Outstanding!</span>
+                    {% elif percentage >= 75 %}
+                        <span class="badge badge-success">Excellent!</span>
+                    {% elif percentage >= 60 %}
+                        <span class="badge badge-info">Good</span>
+                    {% elif percentage >= 45 %}
+                        <span class="badge badge-warning">Average</span>
+                    {% elif percentage >= 35 %}
+                        <span class="badge badge-warning">Pass</span>
+                    {% else %}
+                        <span class="badge badge-danger">Needs Improvement</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div style="text-align:center;padding:10px;">
+                <p style="color:var(--text-light);">Attendance: {{ "%.1f"|format(attendance_pct) }}%</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="sign">
+                <div class="line"></div>
+                <p>Class Teacher</p>
+            </div>
+            <div class="sign">
+                <div class="line"></div>
+                <p>Principal</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

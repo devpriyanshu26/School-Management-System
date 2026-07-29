@@ -1,0 +1,39 @@
+{% extends "student/base_student.html" %}
+{% block title %}My Payments{% endblock %}
+{% block student_content %}
+<div class="card">
+    <div class="card-header">
+        <h2>&#128176; My Payments</h2>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Receipt No.</th>
+                    <th>Fee Type</th>
+                    <th>Total Amount</th>
+                    <th>Paid Amount</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Receipt</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in payments %}
+                <tr>
+                    <td>{{ p.receipt_no }}</td>
+                    <td>{{ p.fee_type }}</td>
+                    <td>&#8377;{{ "%.2f"|format(p.amount) }}</td>
+                    <td>&#8377;{{ "%.2f"|format(p.paid_amount) }}</td>
+                    <td><span class="badge badge-{{ 'success' if p.status == 'Paid' else 'warning' }}">{{ p.status }}</span></td>
+                    <td>{{ p.payment_date.strftime('%d-%m-%Y') }}</td>
+                    <td><a href="{{ url_for('student_payment_receipt', id=p.id) }}" class="btn btn-sm btn-primary" target="_blank">&#128424; Print</a></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="7" style="text-align:center;color:var(--text-light);">No payments found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <div class="user-info">
+            <div class="user-avatar">A</div>
+            <div class="user-name">{{ current_user.full_name }}</div>
+            <div class="user-role">Administrator</div>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="{{ url_for('admin_dashboard') }}">&#128202; Dashboard</a></li>
+            <li><a href="{{ url_for('admin_teachers') }}">&#128218; Teachers</a></li>
+            <li><a href="{{ url_for('admin_classes') }}">&#128218; Classes</a></li>
+            <li><a href="{{ url_for('admin_subjects') }}">&#128214; Subjects</a></li>
+            <li><a href="{{ url_for('admin_students') }}">&#128101; Students</a></li>
+            <li><a href="{{ url_for('admin_attendance') }}">&#128203; Attendance</a></li>
+            <li><a href="{{ url_for('admin_marks') }}">&#127891; Marks</a></li>
+            <li><a href="{{ url_for('admin_payments') }}">&#128176; Payments</a></li>
+            <li><a href="{{ url_for('admin_announcements') }}">&#128226; Announcements</a></li>
+            <li><a href="{{ url_for('admin_curriculum') }}">&#128187; Curriculum</a></li>
+            <li><a href="{{ url_for('admin_principal_message') }}">&#128100; Principal Msg</a></li>
+            <li><a href="{{ url_for('logout') }}">&#128682; Logout</a></li>
+        </ul>
+    </aside>
+    <main class="main-content">
+        {% block admin_content %}{% endblock %}
+    </main>
+</div>
+{% endblock %}

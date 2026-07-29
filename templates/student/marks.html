@@ -1,0 +1,61 @@
+{% extends "student/base_student.html" %}
+{% block title %}My Marks{% endblock %}
+{% block student_content %}
+<div class="card">
+    <div class="card-header">
+        <h2>&#127891; My Marks</h2>
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="stat-card">
+            <div class="stat-info">
+                <h3>{{ "%.2f"|format(total_obtained) }}</h3>
+                <p>Total Obtained</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-info">
+                <h3>{{ "%.2f"|format(total_max) }}</h3>
+                <p>Total Max Marks</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-info">
+                <h3 style="color:{% if percentage >= 75 %}var(--success){% elif percentage >= 35 %}var(--warning){% else %}var(--danger){% endif %};">{{ "%.2f"|format(percentage) }}%</h3>
+                <p>Overall Percentage</p>
+            </div>
+        </div>
+    </div>
+
+    {% if subject_totals %}
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Total Obtained</th>
+                    <th>Max Marks</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sub, data in subject_totals.items() %}
+                <tr>
+                    <td><strong>{{ sub }}</strong></td>
+                    <td>{{ "%.2f"|format(data.obtained) }}</td>
+                    <td>{{ "%.2f"|format(data.max) }}</td>
+                    <td>
+                        <span class="badge badge-{{ 'success' if (data.obtained/data.max*100) >= 75 else 'warning' }}">
+                            {{ "%.1f"|format(data.obtained/data.max*100) if data.max > 0 else 0 }}%
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="text-align:center;color:var(--text-light);padding:30px;">No marks recorded yet. Check back after exams.</p>
+    {% endif %}
+</div>
+{% endblock %}

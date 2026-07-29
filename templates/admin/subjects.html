@@ -1,0 +1,55 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Manage Subjects{% endblock %}
+{% block admin_content %}
+<div class="card">
+    <div class="card-header">
+        <h2>&#128214; Subjects</h2>
+    </div>
+    <form method="POST" action="{{ url_for('add_subject') }}" style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
+        <input type="text" name="name" placeholder="Subject Name" class="form-control" style="width:180px;" required>
+        <input type="text" name="code" placeholder="Code" class="form-control" style="width:80px;">
+        <select name="class_id" class="form-control" style="width:150px;" required>
+            <option value="">Select Class</option>
+            {% for c in classes %}
+            <option value="{{ c.id }}">{{ c.name }} {{ c.section or '' }}</option>
+            {% endfor %}
+        </select>
+        <select name="teacher_id" class="form-control" style="width:180px;">
+            <option value="">Subject Teacher</option>
+            {% for t in teachers %}
+            <option value="{{ t.id }}">{{ t.full_name }}</option>
+            {% endfor %}
+        </select>
+        <input type="number" name="max_marks" placeholder="Max Marks" class="form-control" style="width:100px;" value="100">
+        <button type="submit" class="btn btn-primary btn-sm">+ Add</button>
+    </form>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Code</th>
+                    <th>Class</th>
+                    <th>Teacher</th>
+                    <th>Max Marks</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sub in subjects %}
+                <tr>
+                    <td><strong>{{ sub.name }}</strong></td>
+                    <td>{{ sub.code or '-' }}</td>
+                    <td>{{ sub.class_ref.name if sub.class_ref else '-' }}</td>
+                    <td>{{ sub.teacher.full_name if sub.teacher else 'Not Assigned' }}</td>
+                    <td>{{ sub.max_marks }}</td>
+                    <td><a href="{{ url_for('delete_subject', id=sub.id) }}" class="btn btn-sm btn-danger" data-confirm="Delete this subject?">&#10005;</a></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" style="text-align:center;color:var(--text-light);">No subjects added yet</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Principal Message{% endblock %}
+{% block admin_content %}
+<div class="card" style="max-width: 700px;">
+    <div class="card-header">
+        <h2>&#128100; Edit Principal's Message</h2>
+    </div>
+    <p style="color:var(--text-light);margin-bottom:15px;">This message will be displayed on the <a href="{{ url_for('principal_message') }}">Principal's Message page</a>.</p>
+    <form method="POST">
+        <div class="form-group">
+            <label>Message</label>
+            <textarea name="message" class="form-control" rows="10" placeholder="Write the principal's message here...">{{ message }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Message</button>
+    </form>
+</div>
+{% endblock %}

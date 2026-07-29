@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Payment Receipt{% endblock %}
+{% block content %}
+<div class="container" style="margin: 20px auto;">
+    <div class="no-print" style="text-align:center;margin-bottom:20px;">
+        <button onclick="window.print()" class="btn btn-primary">&#128424; Print Receipt</button>
+        <a href="{{ url_for('student_payments') }}" class="btn btn-outline" style="color:var(--text);">Back</a>
+    </div>
+    <div class="receipt">
+        <div class="header">
+            <h2>&#9733; GOVERNMENT SCHOOL</h2>
+            <p>Payment Receipt</p>
+        </div>
+        <div class="body">
+            <div class="details">
+                <div class="row">
+                    <span class="label">Receipt No.</span>
+                    <span class="value">{{ payment.receipt_no }}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Date</span>
+                    <span class="value">{{ payment.payment_date.strftime('%d-%m-%Y %I:%M %p') }}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Student</span>
+                    <span class="value">{{ payment.student.first_name }} {{ payment.student.last_name }}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Admission No.</span>
+                    <span class="value">{{ payment.student.admission_no }}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Fee Type</span>
+                    <span class="value">{{ payment.fee_type }}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Payment Mode</span>
+                    <span class="value">{{ payment.payment_mode or 'Cash' }}</span>
+                </div>
+            </div>
+            <div class="amount-box">
+                <div style="font-size:14px;color:var(--text-light);margin-bottom:5px;">Amount Paid</div>
+                <div class="big">&#8377; {{ "%.2f"|format(payment.paid_amount) }}</div>
+            </div>
+            <div style="text-align:center;margin-top:20px;color:var(--text-light);font-size:12px;">
+                This is a computer-generated receipt.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

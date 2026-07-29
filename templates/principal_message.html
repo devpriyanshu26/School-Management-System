@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Principal's Message{% endblock %}
+{% block content %}
+<div class="container" style="max-width: 900px; margin: 40px auto;">
+    <div class="principal-section">
+        <div class="photo">
+            &#128100;
+        </div>
+        <div class="message">
+            <h2>Message from the Principal</h2>
+            {% if message %}
+                {% for paragraph in message.split('\n') %}
+                    {% if paragraph.strip() %}
+                        <p>{{ paragraph }}</p>
+                    {% endif %}
+                {% endfor %}
+            {% else %}
+                <p>Welcome to our school! We are committed to providing the best educational experience for every student. Our dedicated team of teachers works tirelessly to ensure that each child receives personalized attention and guidance.</p>
+                <p>We believe in creating an environment that fosters academic excellence, creativity, and character development. Together with parents and the community, we strive to build a brighter future for our children.</p>
+            {% endif %}
+            <div class="signature">
+                <p><strong>— Principal</strong></p>
+                <p>Government School</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

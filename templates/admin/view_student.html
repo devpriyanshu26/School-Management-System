@@ -1,0 +1,87 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Student Profile{% endblock %}
+{% block admin_content %}
+<div class="card">
+    <div class="card-header">
+        <h2>&#128100; {{ student.first_name }} {{ student.last_name }}</h2>
+        <div>
+            <a href="{{ url_for('edit_student', id=student.id) }}" class="btn btn-sm btn-warning">Edit</a>
+            <a href="{{ url_for('admin_students') }}" class="btn btn-sm btn-primary">Back</a>
+        </div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin-bottom:25px;">
+        <div><strong>Admission No:</strong> {{ student.admission_no }}</div>
+        <div><strong>Class:</strong> {{ student.class.name if student.class else 'N/A' }}</div>
+        <div><strong>Father:</strong> {{ student.father_name or 'N/A' }}</div>
+        <div><strong>Mother:</strong> {{ student.mother_name or 'N/A' }}</div>
+        <div><strong>DOB:</strong> {{ student.dob.strftime('%d-%m-%Y') if student.dob else 'N/A' }}</div>
+        <div><strong>Gender:</strong> {{ student.gender or 'N/A' }}</div>
+        <div><strong>Phone:</strong> {{ student.phone or 'N/A' }}</div>
+        <div><strong>Email:</strong> {{ student.email or 'N/A' }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header"><h2>&#127891; Marks</h2></div>
+    <div class="table-container">
+        <table>
+            <thead><tr><th>Subject</th><th>Exam</th><th>Marks</th><th>Max</th><th>%</th></tr></thead>
+            <tbody>
+                {% for mark in marks %}
+                <tr>
+                    <td>{{ mark.subject.name }}</td>
+                    <td>{{ mark.exam_type }}</td>
+                    <td>{{ mark.marks_obtained }}</td>
+                    <td>{{ mark.max_marks }}</td>
+                    <td>{{ "%.1f"|format(mark.marks_obtained/mark.max_marks*100) if mark.max_marks > 0 else 0 }}%</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" style="text-align:center;">No marks recorded</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header"><h2>&#128203; Attendance</h2></div>
+    <div class="table-container">
+        <table>
+            <thead><tr><th>Date</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for att in attendance %}
+                <tr>
+                    <td>{{ att.date.strftime('%d-%m-%Y') }}</td>
+                    <td><span class="badge badge-{{ 'success' if att.status == 'Present' else 'danger' }}">{{ att.status }}</span></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="2" style="text-align:center;">No attendance recorded</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header"><h2>&#128176; Payments</h2></div>
+    <div class="table-container">
+        <table>
+            <thead><tr><th>Receipt</th><th>Fee Type</th><th>Amount</th><th>Paid</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody>
+                {% for p in payments %}
+                <tr>
+                    <td>{{ p.receipt_no }}</td>
+                    <td>{{ p.fee_type }}</td>
+                    <td>&#8377;{{ "%.2f"|format(p.amount) }}</td>
+                    <td>&#8377;{{ "%.2f"|format(p.paid_amount) }}</td>
+                    <td><span class="badge badge-success">{{ p.status }}</span></td>
+                    <td>{{ p.payment_date.strftime('%d-%m-%Y') }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" style="text-align:center;">No payments made</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

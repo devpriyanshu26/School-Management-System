@@ -1,0 +1,110 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Payments{% endblock %}
+{% block admin_content %}
+<div class="card">
+    <div class="card-header">
+        <h2>&#128176; Record Payment</h2>
+    </div>
+    <form method="POST" style="max-width:700px;">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Student *</label>
+                <select name="student_id" class="form-control" required>
+                    <option value="">Select Student</option>
+                    {% for s in students %}
+                    <option value="{{ s.id }}">{{ s.admission_no }} - {{ s.first_name }} {{ s.last_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Fee Type *</label>
+                <select name="fee_type" class="form-control" required>
+                    <option value="Tuition Fee">Tuition Fee</option>
+                    <option value="Admission Fee">Admission Fee</option>
+                    <option value="Exam Fee">Exam Fee</option>
+                    <option value="Library Fee">Library Fee</option>
+                    <option value="Sports Fee">Sports Fee</option>
+                    <option value="Computer Fee">Computer Fee</option>
+                    <option value="Lab Fee">Lab Fee</option>
+                    <option value="Annual Fee">Annual Fee</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Total Amount *</label>
+                <input type="number" name="amount" step="0.01" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label>Paid Amount *</label>
+                <input type="number" name="paid_amount" step="0.01" class="form-control" required>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Due Date</label>
+                <input type="date" name="due_date" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Payment Mode</label>
+                <select name="payment_mode" class="form-control">
+                    <option value="Cash">Cash</option>
+                    <option value="Online Transfer">Online Transfer</option>
+                    <option value="Cheque">Cheque</option>
+                    <option value="Card">Card</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Status</label>
+            <select name="status" class="form-control">
+                <option value="Paid">Paid</option>
+                <option value="Partial">Partial</option>
+                <option value="Pending">Pending</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Remark</label>
+            <textarea name="remark" class="form-control"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Record Payment</button>
+    </form>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Payment History</h2>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Receipt</th>
+                    <th>Student</th>
+                    <th>Fee Type</th>
+                    <th>Paid</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Receipt</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in payments %}
+                <tr>
+                    <td>{{ p.receipt_no }}</td>
+                    <td>{{ p.student.first_name }} {{ p.student.last_name }}</td>
+                    <td>{{ p.fee_type }}</td>
+                    <td>&#8377;{{ "%.2f"|format(p.paid_amount) }}</td>
+                    <td><span class="badge badge-{{ 'success' if p.status == 'Paid' else 'warning' }}">{{ p.status }}</span></td>
+                    <td>{{ p.payment_date.strftime('%d-%m-%Y') }}</td>
+                    <td><a href="{{ url_for('payment_receipt', id=p.id) }}" class="btn btn-sm btn-primary" target="_blank">&#128424; Print</a></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="7" style="text-align:center;">No payments yet</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

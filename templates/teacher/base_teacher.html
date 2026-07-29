@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <div class="user-info">
+            <div class="user-avatar">T</div>
+            <div class="user-name">{{ current_user.full_name }}</div>
+            <div class="user-role">Teacher</div>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="{{ url_for('teacher_dashboard') }}">&#128202; Dashboard</a></li>
+            <li><a href="{{ url_for('teacher_attendance') }}">&#128203; Attendance</a></li>
+            <li><a href="{{ url_for('teacher_marks') }}">&#127891; Marks</a></li>
+            <li><a href="{{ url_for('logout') }}">&#128682; Logout</a></li>
+        </ul>
+    </aside>
+    <main class="main-content">
+        {% block teacher_content %}{% endblock %}
+    </main>
+</div>
+{% endblock %}

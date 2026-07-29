@@ -1,0 +1,47 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Announcements{% endblock %}
+{% block admin_content %}
+<div class="card" style="max-width: 700px;">
+    <div class="card-header">
+        <h2>&#128226; Post Announcement</h2>
+    </div>
+    <form method="POST">
+        <div class="form-group">
+            <label>Title</label>
+            <input type="text" name="title" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label>Content</label>
+            <textarea name="content" class="form-control" rows="5" required></textarea>
+        </div>
+        <div class="form-group">
+            <label>Target Audience</label>
+            <select name="target" class="form-control">
+                <option value="all">All</option>
+                <option value="students">Students Only</option>
+                <option value="teachers">Teachers Only</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Post Announcement</button>
+    </form>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Previous Announcements</h2>
+    </div>
+    {% for ann in announcements %}
+    <div class="announcement-card">
+        <div class="title">{{ ann.title }}</div>
+        <div class="meta">
+            Posted on {{ ann.posted_at.strftime('%d %B %Y, %I:%M %p') }}
+            | Target: {{ ann.target }}
+            <a href="{{ url_for('delete_announcement', id=ann.id) }}" class="btn btn-sm btn-danger" style="float:right;" data-confirm="Delete this announcement?">Delete</a>
+        </div>
+        <div class="content">{{ ann.content }}</div>
+    </div>
+    {% else %}
+    <p style="text-align:center;color:var(--text-light);padding:20px;">No announcements posted yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
